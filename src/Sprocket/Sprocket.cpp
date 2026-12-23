@@ -1,4 +1,4 @@
-#include "Sprocket.h"
+﻿#include "Sprocket.h"
 #include "Json.h"
 
 #include <SPETS/Util.h>
@@ -116,11 +116,14 @@ bool Sprocket::loadBlueprintFromFile( const std::filesystem::path& _path, Vehicl
 
 	nlohmann::json json = nlohmann::json::parse( f );
 
+#ifdef NDEBUG
 	try
 	{
+#endif
 		_out = json.get<Sprocket::VehicleBlueprint>();
 		return true;
-	}
+#ifdef NDEBUG
+}
 	catch ( const std::exception& ex )
 	{
 		SPROCKET_PUSH_ERROR( "Failed to parse json. {}", ex.what() );
@@ -139,6 +142,7 @@ bool Sprocket::loadBlueprintFromFile( const std::filesystem::path& _path, Vehicl
 		_out = {};
 		return false; // JSON parsing failure
 	}
+#endif
 }
 
 bool Sprocket::loadBlueprintFromFile( const std::string& _path, MeshData& _out )
