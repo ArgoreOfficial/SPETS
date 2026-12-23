@@ -1,4 +1,4 @@
-#include "Json.h"
+﻿#include "Json.h"
 
 #include <nlohmann/json.hpp>
 
@@ -45,9 +45,18 @@ void Sprocket::from_json( const nlohmann::json& _json, Sprocket::RivetNode& _p )
 	_json.at( "next" ).get_to( _p.next );
 	_json.at( "prev" ).get_to( _p.prev );
 	_json.at( "face" ).get_to( _p.face );
-	_json.at( "u" ).get_to( _p.u );
-	_json.at( "v" ).get_to( _p.v );
-	_json.at( "w" ).get_to( _p.w );
+
+	// if these are NaN or Infinity they are strings, and should not be parsed
+
+	if( _json.at( "u" ).is_number() )
+		_json.at( "u" ).get_to( _p.u );
+	
+	if( _json.at( "v" ).is_number() )
+		_json.at( "v" ).get_to( _p.v );
+
+	if( _json.at( "w" ).is_number() )
+		_json.at( "w" ).get_to( _p.w );
+
 	_json.at( "faceOffset" ).get_to( _p.faceOffset );
 	_json.at( "profile" ).get_to( _p.profile );
 	_json.at( "flags" ).get_to( _p.flags );
