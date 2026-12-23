@@ -13,7 +13,7 @@
 #endif
 
 namespace SPETS {
-    inline const std::string VERSION_STR = "1.0.0";
+    inline const std::string VERSION_STR = "r2.0-26.2";
 
     //New Helper
     inline std::filesystem::path getExecutableDir() {
